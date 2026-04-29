@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Como Parar de Estudar Errado – Prof. Boechat</title>
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1433730028417879');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1433730028417879&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #0D0A07;
+  --ink-mid: #1C1510;
+  --ink-soft: #2E2318;
+  --rust: #C25B3A;
+  --rust-glow: rgba(194,91,58,0.18);
+  --amber: #D4924A;
+  --parchment: #F7F2EA;
+  --parchment-mid: #EFE8D8;
+  --parchment-dark: #E4D9C5;
+  --smoke: #9A8878;
+  --white: #FEFCF8;
+  --red-warn: #C0392B;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--ink);
+  color: var(--parchment);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ── GRAIN OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 999;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 150px;
+}
+
+/* ── UTILITY ── */
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.serif { font-family: 'Cormorant Garamond', serif; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb { background: var(--rust); }
+
+/* ══════════════════════════════
+   HERO
+══════════════════════════════ */
+.hero {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Dramatic diagonal light */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -20%; right: -10%;
+  width: 70%; height: 120%;
+  background: linear-gradient(135deg, transparent 40%, rgba(194,91,58,0.07) 60%, transparent 80%);
+  transform: rotate(-15deg);
+  pointer-events: none;
+}
+
+/* Horizontal rule top */
+.hero-top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 2rem 4rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  position: relative; z-index: 2;
+}
+
+.hero-brand { color: var(--rust); }
+.hero-brand-name { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.hero-brand-sub { font-size: 0.65rem; color: var(--smoke); letter-spacing: 0.08em; margin-top: 0.1rem; }
+
+.hero-badge {
+  background: rgba(194,91,58,0.12);
+  border: 1px solid rgba(194,91,58,0.3);
+  padding: 0.4rem 1rem;
+  border-radius: 2px;
+  font-size: 0.7rem; font-weight: 600;
+  color: var(--rust); letter-spacing: 0.1em; text-transform: uppercase;
+  animation: pulse-border 3s ease-in-out infinite;
+}
+
+@keyframes pulse-border {
+  0%,100% { border-color: rgba(194,91,58,0.3); }
+  50%  { border-color: rgba(194,91,58,0.7); }
+}
+
+/* MAIN HERO CONTENT */
+.hero-body {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 4rem 4rem 2rem;
+  position: relative; z-index: 2;
+  max-width: 900px;
+}
+
+.hero-eyebrow {
+  color: var(--rust);
+  margin-bottom: 2rem;
+  display: flex; align-items: center; gap: 1rem;
+  opacity: 0; animation: rise 0.9s 0.2s forwards;
+}
+
+.hero-eyebrow-line { width: 40px; height: 1px; background: var(--rust); }
+
+.hero-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.8rem, 9vw, 8rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--parchment);
+  opacity: 0; animation: rise 0.9s 0.4s forwards;
+}
+
+.hero-headline .strike {
+  position: relative;
+  color: var(--smoke);
+}
+
+.hero-headline .strike::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 55%;
+  width: 0; height: 3px;
+  background: var(--rust);
+  animation: strikethrough 0.8s 1.6s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+
+@keyframes strikethrough { to { width: 100%; } }
+
+.hero-headline .accent {
+  color: var(--rust);
+  font-style: italic;
+}
+
+.hero-divider {
+  width: 60px; height: 2px;
+  background: linear-gradient(90deg, var(--rust), transparent);
+  margin: 2.5rem 0;
+  opacity: 0; animation: rise 0.9s 0.8s forwards;
+}
+
+.hero-copy {
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  font-weight: 300;
+  color: var(--smoke);
+  line-height: 1.8;
+  max-width: 540px;
+  opacity: 0; animation: rise 0.9s 1s forwards;
+}
+
+.hero-copy strong { color: var(--parchment); font-weight: 500; }
+
+.hero-cta-row {
+  display: flex; align-items: center; gap: 2rem;
+  margin-top: 3rem;
+  opacity: 0; animation: rise 0.9s 1.2s forwards;
+}
+
+.cta-main {
+  background: var(--rust);
+  color: white;
+  padding: 1rem 2.8rem;
+  border: none; border-radius: 2px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none; display: inline-block;
+  position: relative; overflow: hidden;
+}
+
+.cta-main::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.3s;
+}
+
+.cta-main:hover { background: #A84A2C; transform: translateY(-2px); box-shadow: 0 12px 32px rgba(194,91,58,0.4); }
+.cta-main:hover::before { opacity: 1; }
+
+.cta-scroll {
+  color: var(--smoke); font-size: 0.85rem; font-weight: 400;
+  cursor: pointer; transition: color 0.2s;
+  background: none; border: none; display: flex; align-items: center; gap: 0.5rem;
+}
+.cta-scroll:hover { color: var(--parchment); }
+
+/* HERO BOTTOM */
+.hero-bottom {
+  padding: 2rem 4rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex; gap: 4rem;
+  opacity: 0; animation: rise 0.9s 1.4s forwards;
+  position: relative; z-index: 2;
+}
+
+.hero-stat-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem; font-weight: 700;
+  color: var(--rust); line-height: 1;
+}
+.hero-stat-l { font-size: 0.75rem; color: var(--smoke); margin-top: 0.3rem; letter-spacing: 0.04em; }
+
+/* ══════════════════════════════
+   TRUTH STRIP
+══════════════════════════════ */
+.truth-strip {
+  background: var(--rust);
+  padding: 1.8rem 4rem;
+  display: flex; align-items: center; justify-content: center;
+  gap: 1rem; overflow: hidden;
+}
+
+.truth-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-style: italic; font-weight: 600;
+  color: white;
+  text-align: center;
+}
+
+/* ══════════════════════════════
+   CHAPTER TEASER
+══════════════════════════════ */
+.chapters {
+  padding: 7rem 4rem;
+  background: var(--ink);
+  position: relative;
+}
+
+.chapters::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(194,91,58,0.4) 20%, rgba(194,91,58,0.4) 80%, transparent);
+  left: 4rem;
+}
+
+.section-label {
+  margin-bottom: 4rem;
+  padding-left: 2rem;
+}
+
+.section-label .mono { color: var(--rust); }
+.section-label h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 700;
+  color: var(--parchment);
+  margin-top: 0.8rem;
+  line-height: 1.1;
+}
+.section-label h2 em { font-style: italic; color: var(--amber); }
+.section-label p { color: var(--smoke); margin-top: 0.8rem; font-size: 1rem; line-height: 1.7; max-width: 500px; }
+
+.chapters-list {
+  padding-left: 2rem;
+  display: flex; flex-direction: column; gap: 2px;
+}
+
+.chapter-item {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem 2.5rem;
+  background: var(--ink-mid);
+  border: 1px solid rgba(255,255,255,0.04);
+  cursor: pointer;
+  transition: all 0.35s;
+  position: relative;
+  overflow: hidden;
+}
+
+.chapter-item::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 0;
+  background: rgba(194,91,58,0.08);
+  transition: width 0.4s;
+}
+
+.chapter-item:hover::before { width: 100%; }
+.chapter-item:hover { border-color: rgba(194,91,58,0.25); }
+
+.chapter-item.open {
+  background: var(--ink-soft);
+  border-color: rgba(194,91,58,0.4);
+}
+
+.ch-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 2.5rem; font-weight: 700;
+  color: rgba(255,255,255,0.06);
+  line-height: 1;
+  transition: color 0.3s;
+  position: relative; z-index: 1;
+}
+
+.chapter-item:hover .ch-num,
+.chapter-item.open .ch-num { color: rgba(194,91,58,0.3); }
+
+.ch-body { position: relative; z-index: 1; }
+
+.ch-tag {
+  font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--rust); margin-bottom: 0.4rem;
+}
+
+.ch-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 700;
+  color: var(--parchment); line-height: 1.2;
+}
+
+.ch-subtitle { font-size: 0.85rem; color: var(--smoke); margin-top: 0.3rem; }
+
+.ch-arrow {
+  font-size: 1.2rem; color: var(--rust);
+  position: relative; z-index: 1;
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+
+.chapter-item.open .ch-arrow { transform: rotate(90deg); }
+
+/* TEASER PANEL */
+.ch-teaser {
+  display: none;
+  padding: 0 2.5rem 2rem;
+  margin-left: 80px; /* align with text */
+  margin-top: -2px;
+  background: var(--ink-soft);
+  border: 1px solid rgba(194,91,58,0.4);
+  border-top: none;
+}
+
+.ch-teaser.visible { display: block; }
+
+.ch-teaser-inner {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.ch-teaser-problem {
+  display: flex; gap: 1rem; align-items: flex-start;
+  margin-bottom: 1.2rem;
+}
+
+.ch-teaser-bullet {
+  width: 6px; height: 6px;
+  background: var(--rust); border-radius: 50%;
+  flex-shrink: 0; margin-top: 0.55rem;
+}
+
+.ch-teaser-text { font-size: 0.9rem; color: rgba(247,242,234,0.75); line-height: 1.65; }
+.ch-teaser-text strong { color: var(--parchment); font-weight: 500; }
+
+.ch-teaser-blur {
+  position: relative; margin-top: 1.2rem;
+  padding: 1.2rem;
+  background: rgba(0,0,0,0.3);
+  border-radius: 2px;
+  border-left: 2px solid var(--rust);
+  overflow: hidden;
+}
+
+.ch-teaser-blur-text {
+  font-size: 0.88rem; color: rgba(247,242,234,0.45);
+  line-height: 1.6;
+  filter: blur(4px);
+  user-select: none;
+  pointer-events: none;
+}
+
+.ch-teaser-lock {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 0.5rem;
+  background: rgba(13,10,7,0.6);
+  backdrop-filter: blur(1px);
+}
+
+.ch-teaser-lock-icon { font-size: 1.4rem; }
+.ch-teaser-lock-text {
+  font-size: 0.75rem; font-weight: 600;
+  color: var(--rust); letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ══════════════════════════════
+   SCIENCE CALLOUT
+══════════════════════════════ */
+.science-callout {
+  padding: 6rem 4rem;
+  background: var(--ink-mid);
+  border-top: 1px solid rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  position: relative; overflow: hidden;
+}
+
+.science-callout::after {
+  content: '';
+  position: absolute; right: 0; top: 0; bottom: 0; width: 40%;
+  background: radial-gradient(ellipse at right center, rgba(194,91,58,0.07) 0%, transparent 70%);
+}
+
+.science-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  position: relative; z-index: 1;
+}
+
+.sci-left { }
+.sci-left .mono { color: var(--rust); }
+.sci-left h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 700;
+  color: var(--parchment); margin-top: 0.8rem; line-height: 1.15;
+}
+.sci-left h2 em { font-style: italic; color: var(--amber); }
+.sci-left p { color: var(--smoke); margin-top: 1.2rem; line-height: 1.75; font-size: 0.95rem; }
+
+.sci-right { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.sci-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  padding: 1.5rem 1.8rem;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.sci-card:hover { background: rgba(194,91,58,0.07); border-color: rgba(194,91,58,0.3); }
+
+.sci-card-label { font-size: 0.68rem; font-weight: 600; color: var(--rust); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.6rem; }
+
+.sci-card-stat {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem; font-weight: 700;
+  color: var(--parchment); line-height: 1;
+}
+
+.sci-card-desc { font-size: 0.82rem; color: var(--smoke); margin-top: 0.4rem; line-height: 1.5; }
+
+/* ══════════════════════════════
+   BEFORE/AFTER
+══════════════════════════════ */
+.compare {
+  padding: 7rem 4rem;
+  background: var(--ink);
+}
+
+.compare-grid {
+  display: grid; grid-template-columns: 1fr 1px 1fr; gap: 0;
+  margin-top: 4rem;
+  max-width: 1000px; margin-left: auto; margin-right: auto;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.compare-divider { background: rgba(255,255,255,0.08); }
+
+.compare-col {
+  padding: 3rem;
+}
+
+.compare-col-label {
+  font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  margin-bottom: 1.8rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+
+.compare-col.before .compare-col-label { color: #888; }
+.compare-col.before .compare-col-label::before { content: '✕'; color: #888; }
+
+.compare-col.after .compare-col-label { color: var(--rust); }
+.compare-col.after .compare-col-label::before { content: '✓'; color: var(--rust); }
+
+.compare-items { display: flex; flex-direction: column; gap: 1rem; }
+
+.compare-item {
+  display: flex; gap: 0.8rem; align-items: flex-start;
+  font-size: 0.88rem; line-height: 1.6;
+}
+
+.compare-col.before .compare-item { color: rgba(255,255,255,0.4); }
+.compare-col.before .compare-item::before { content: '—'; color: #555; flex-shrink: 0; margin-top: 0.1rem; }
+
+.compare-col.after .compare-item { color: rgba(247,242,234,0.85); }
+.compare-col.after .compare-item::before { content: '→'; color: var(--rust); flex-shrink: 0; margin-top: 0.1rem; }
+
+/* ══════════════════════════════
+   CURIOSITY HOOK
+══════════════════════════════ */
+.hook {
+  padding: 6rem 4rem;
+  background: var(--ink-mid);
+  text-align: center;
+}
+
+.hook h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 700; line-height: 1.1;
+  color: var(--parchment);
+}
+
+.hook h2 em { font-style: italic; color: var(--rust); }
+
+.hook-list {
+  display: flex; flex-direction: column; gap: 0;
+  max-width: 640px; margin: 3.5rem auto 0;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+.hook-item {
+  padding: 1.4rem 2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex; align-items: center; gap: 1.2rem;
+  transition: background 0.25s;
+  cursor: default;
+}
+
+.hook-item:last-child { border-bottom: none; }
+.hook-item:hover { background: rgba(194,91,58,0.07); }
+
+.hook-item-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem; font-weight: 700;
+  color: var(--rust); letter-spacing: 0.1em;
+  flex-shrink: 0; width: 24px;
+}
+
+.hook-item-text {
+  font-size: 0.92rem; color: rgba(247,242,234,0.8);
+  line-height: 1.5; text-align: left;
+}
+
+.hook-item-text strong { color: var(--parchment); font-weight: 500; }
+
+.hook-blur-item {
+  padding: 1.4rem 2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex; align-items: center; gap: 1.2rem;
+  position: relative;
+}
+
+.hook-blur-item:last-child { border-bottom: none; }
+
+.hook-blur-text {
+  font-size: 0.92rem; color: rgba(247,242,234,0.25);
+  filter: blur(5px);
+  user-select: none; pointer-events: none;
+  flex: 1;
+}
+
+.hook-lock-overlay {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  gap: 0.5rem;
+}
+
+.hook-lock-badge {
+  background: rgba(194,91,58,0.15);
+  border: 1px solid rgba(194,91,58,0.35);
+  padding: 0.3rem 0.8rem;
+  border-radius: 2px;
+  font-size: 0.65rem; font-weight: 700;
+  color: var(--rust); letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+.hook-cta { margin-top: 3rem; }
+
+/* ══════════════════════════════
+   CURVE VISUAL
+══════════════════════════════ */
+.curve-section {
+  padding: 6rem 4rem;
+  background: var(--ink);
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+
+.curve-inner {
+  max-width: 800px; margin: 0 auto; text-align: center;
+}
+
+.curve-inner h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700;
+  color: var(--parchment); line-height: 1.2; margin-bottom: 1rem;
+}
+.curve-inner h2 em { font-style: italic; color: var(--rust); }
+.curve-inner > p { color: var(--smoke); font-size: 0.95rem; line-height: 1.7; }
+
+.curve-chart {
+  margin: 3rem auto 0;
+  max-width: 560px;
+}
+
+.curve-bars { display: flex; align-items: flex-end; gap: 1rem; height: 180px; }
+
+.curve-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+
+.curve-bar {
+  width: 100%; border-radius: 2px 2px 0 0;
+  transition: height 1.2s cubic-bezier(0.4,0,0.2,1);
+}
+
+.curve-bar-label { font-size: 0.7rem; color: var(--smoke); text-align: center; }
+.curve-bar-pct {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem; font-weight: 700; color: var(--parchment);
+}
+
+.curve-line { border-top: 1px solid rgba(255,255,255,0.08); }
+
+.curve-caption {
+  margin-top: 2rem; font-size: 0.85rem; color: var(--smoke); line-height: 1.6;
+}
+.curve-caption strong { color: var(--rust); font-weight: 600; }
+
+/* ══════════════════════════════
+   BOOK REVEAL / CTA
+══════════════════════════════ */
+.book-cta {
+  padding: 8rem 4rem;
+  background: var(--ink-mid);
+  position: relative; overflow: hidden;
+  text-align: center;
+}
+
+.book-cta::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(194,91,58,0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 80% 20%, rgba(212,146,74,0.05) 0%, transparent 60%);
+}
+
+.book-cta-inner { position: relative; z-index: 1; }
+
+.book-mockup {
+  display: inline-block;
+  position: relative; margin-bottom: 3rem;
+}
+
+.book-cover {
+  width: 180px; height: 240px;
+  background: linear-gradient(135deg, #8B2500 0%, var(--rust) 40%, #C27040 100%);
+  border-radius: 3px 8px 8px 3px;
+  box-shadow:
+    -6px 6px 0 #5A1800,
+    0 20px 60px rgba(0,0,0,0.6),
+    0 4px 16px rgba(194,91,58,0.4);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 1.5rem;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: book-float 4s ease-in-out infinite;
+}
+
+@keyframes book-float {
+  0%,100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(-2deg); }
+}
+
+.book-cover::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 16px;
+  background: rgba(0,0,0,0.25);
+  border-radius: 3px 0 0 3px;
+}
+
+.book-cover-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; font-weight: 700;
+  color: rgba(255,255,255,0.95);
+  text-align: center; line-height: 1.3;
+  margin-bottom: 0.8rem;
+}
+
+.book-cover-author {
+  font-size: 0.65rem; font-weight: 600;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  text-align: center;
+}
+
+.book-cover-divider {
+  width: 30px; height: 1px; background: rgba(255,255,255,0.3);
+  margin: 0.6rem auto;
+}
+
+.book-cover-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+
+.book-cta-label { color: var(--rust); margin-bottom: 1.5rem; }
+
+.book-cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 700;
+  color: var(--parchment); line-height: 1.05;
+  margin-bottom: 1.5rem;
+}
+.book-cta-title em { font-style: italic; color: var(--amber); }
+
+.book-cta-sub {
+  font-size: 1rem; color: var(--smoke); line-height: 1.75;
+  max-width: 520px; margin: 0 auto 3rem;
+}
+
+.book-cta-sub strong { color: var(--parchment); font-weight: 500; }
+
+.price-row {
+  display: flex; align-items: baseline; justify-content: center;
+  gap: 1rem; margin-bottom: 2rem;
+}
+
+.price-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem; font-weight: 700;
+  color: var(--parchment); line-height: 1;
+}
+
+.price-label { font-size: 0.8rem; color: var(--smoke); }
+
+.cta-features {
+  display: flex; justify-content: center; gap: 2.5rem;
+  flex-wrap: wrap; margin-bottom: 2.5rem;
+}
+
+.cta-feature {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.82rem; color: rgba(247,242,234,0.6);
+}
+.cta-feature::before { content: '✓'; color: var(--rust); font-weight: 700; }
+
+.urgency-bar {
+  max-width: 400px; margin: 2rem auto 0;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 2px; padding: 1rem 1.5rem;
+  font-size: 0.8rem; color: var(--smoke);
+  display: flex; align-items: center; gap: 0.7rem; justify-content: center;
+}
+
+.urgency-dot {
+  width: 8px; height: 8px; background: #2ECC71; border-radius: 50%;
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer {
+  padding: 2rem 4rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex; justify-content: space-between; align-items: center;
+  background: #080604;
+}
+
+.footer-brand { color: var(--rust); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.footer-copy { font-size: 0.7rem; color: rgba(255,255,255,0.2); }
+
+/* ══════════════════════════════
+   ANIMATIONS & REVEALS
+══════════════════════════════ */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.appear {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.appear.in { opacity: 1; transform: translateY(0); }
+.appear.delay-1 { transition-delay: 0.1s; }
+.appear.delay-2 { transition-delay: 0.2s; }
+.appear.delay-3 { transition-delay: 0.3s; }
+
+/* ══════════════════════════════
+   BONUS SECTION
+══════════════════════════════ */
+.bonus-grid { border: 1px solid rgba(212,146,74,0.15); }
+
+.bonus-card {
+  background: var(--ink-mid);
+  padding: 2.5rem;
+  border: 1px solid rgba(212,146,74,0.12);
+  transition: all 0.3s;
+  display: flex; flex-direction: column; gap: 1rem;
+}
+
+.bonus-card:hover { background: var(--ink-soft); border-color: rgba(212,146,74,0.3); }
+
+.bonus-card-header {
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+.bonus-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem; font-weight: 700;
+  color: var(--amber); letter-spacing: 0.15em; text-transform: uppercase;
+}
+
+.bonus-value-badge {
+  font-size: 0.7rem; font-weight: 600;
+  color: rgba(212,146,74,0.6);
+  background: rgba(212,146,74,0.08);
+  border: 1px solid rgba(212,146,74,0.2);
+  padding: 0.25rem 0.6rem; border-radius: 2px;
+  text-decoration: line-through;
+}
+
+.bonus-icon { font-size: 2.5rem; }
+
+.bonus-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem; font-weight: 700;
+  color: var(--parchment); line-height: 1.15;
+}
+
+.bonus-desc {
+  font-size: 0.88rem; color: rgba(247,242,234,0.65); line-height: 1.65;
+}
+.bonus-desc strong { color: var(--parchment); font-weight: 500; }
+
+.bonus-items { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.3rem; }
+
+.bonus-item {
+  font-size: 0.85rem; color: rgba(247,242,234,0.75);
+  padding: 0.5rem 0.8rem;
+  background: rgba(212,146,74,0.05);
+  border-left: 2px solid var(--amber);
+  line-height: 1.4;
+}
+
+.bonus-tagline {
+  font-size: 0.82rem; color: var(--amber);
+  font-style: italic; line-height: 1.5;
+  margin-top: 0.3rem;
+}
+
+.bonus-preview-btn {
+  margin-top: auto;
+  background: none;
+  border: 1px solid rgba(212,146,74,0.4);
+  color: var(--amber);
+  padding: 0.7rem 1.2rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.8rem; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s; border-radius: 2px;
+  align-self: flex-start;
+}
+
+.bonus-preview-btn:hover { background: rgba(212,146,74,0.12); border-color: var(--amber); }
+
+.value-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 0.85rem; color: rgba(247,242,234,0.7);
+}
+.value-row:last-child { border-bottom: none; }
+
+/* DEMO CHECKLIST */
+.demo-check-item {
+  display: flex; align-items: center; gap: 0.8rem;
+  padding: 0.7rem 0.9rem;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.demo-check-item:hover { background: rgba(194,91,58,0.07); border-color: rgba(194,91,58,0.2); }
+.demo-check-item.checked { background: rgba(194,91,58,0.12); border-color: rgba(194,91,58,0.4); }
+
+.demo-check-box {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.2);
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; font-size: 0.7rem;
+}
+
+.demo-check-item.checked .demo-check-box {
+  border-color: var(--rust); background: var(--rust); color: white;
+}
+
+.demo-check-label {
+  font-size: 0.85rem; color: rgba(247,242,234,0.7); line-height: 1.4;
+}
+.demo-check-item.checked .demo-check-label { color: var(--parchment); }
+
+@media(max-width:900px){
+  .bonus-grid { grid-template-columns: 1fr !important; }
+}
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media(max-width:900px){
+  .hero-top, .hero-body, .hero-bottom,
+  .chapters, .science-callout, .compare,
+  .hook, .curve-section, .book-cta { padding-left:1.5rem; padding-right:1.5rem; }
+  section[style*="padding:7rem 4rem"], section[style*="padding:8rem 4rem"], section[style*="padding:4rem"] { padding-left:1.5rem !important; padding-right:1.5rem !important; }
+  .hero-headline { font-size: 3.5rem; }
+  .chapters::before { left: 1.5rem; }
+  .section-label, .chapters-list { padding-left: 1.5rem; }
+  .chapter-item { grid-template-columns: 50px 1fr auto; padding: 1.5rem; }
+  .ch-teaser { margin-left: 0; }
+  .science-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .compare-grid { grid-template-columns: 1fr; }
+  .compare-divider { display: none; }
+  [style*="grid-template-columns:1fr 1fr 1fr"] { grid-template-columns:1fr !important; }
+  [style*="grid-template-columns:1fr 1fr"] { grid-template-columns:1fr !important; }
+  .hero-bottom { flex-wrap: wrap; gap: 2rem; }
+  footer { flex-direction: column; gap: 0.8rem; text-align: center; }
+  .cta-features { gap: 1rem; }
+  .truth-strip { padding: 1.5rem; }
+  .chapter-item { gap: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-top" style="justify-content:center;">
+    <div class="hero-brand" style="text-align:center;">
+      <div class="hero-brand-name">Prof. Boechat</div>
+      <div class="hero-brand-sub">Método RIZE</div>
+    </div>
+  </div>
+
+  <div class="hero-body">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="mono">O guia definitivo para a aprovação</span>
+    </div>
+
+    <h1 class="hero-headline">
+      Você não está indo mal<br>
+      por falta de <span class="strike">esforço.</span><br>
+      Está estudando <span class="accent">errado.</span>
+    </h1>
+
+    <div class="hero-divider"></div>
+
+    <p class="hero-copy">
+      Existe um jeito certo de estudar para medicina —<br>
+      e ele é muito diferente do que te ensinaram.<br>
+      <strong>Este e-book muda isso.</strong>
+    </p>
+
+    <div class="hero-cta-row">
+      <a href="https://pay.hotmart.com/X105392974X" class="cta-main">Quero estudar certo agora →</a>
+      <button class="cta-scroll" onclick="document.getElementById('dor').scrollIntoView({behavior:'smooth'})">
+        Quero finalmente avançar ↓
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div>
+      <div class="hero-stat-n">6</div>
+      <div class="hero-stat-l">capítulos baseados em neurociência</div>
+    </div>
+    <div>
+      <div class="hero-stat-n">5–10×</div>
+      <div class="hero-stat-l">mais retenção com as técnicas certas</div>
+    </div>
+    <div>
+      <div class="hero-stat-n">60%</div>
+      <div class="hero-stat-l">do sucesso é método, não talento</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRUTH STRIP ══ -->
+<div class="truth-strip">
+  <p class="truth-text">
+    "Não é você. É o método. Ninguém nunca te ensinou o que estudar, como estudar — e por que estudar daquele jeito."
+  </p>
+</div>
+
+<!-- ══ DOR ══ -->
+<section id="dor" style="padding:7rem 4rem; background:var(--ink-mid); border-top:1px solid rgba(255,255,255,0.04);">
+  <div style="max-width:780px; margin:0 auto;">
+    <div class="appear" style="margin-bottom:5rem;">
+      <div class="mono" style="color:var(--rust); margin-bottom:1.5rem;">O que está acontecendo com você</div>
+      <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,5vw,4rem); font-weight:700; color:var(--parchment); line-height:1.1; margin-bottom:2.5rem;">
+        Você estuda todos os dias…<br>mas não rende o quanto <em style="color:var(--rust);">deveria.</em>
+      </h2>
+      <div style="display:flex; flex-direction:column; gap:1rem;">
+        <div style="display:flex; gap:1rem; align-items:flex-start; padding:1.2rem 1.5rem; background:rgba(255,255,255,0.03); border-left:2px solid rgba(194,91,58,0.35);">
+          <span style="color:var(--rust); flex-shrink:0; font-size:1.1rem;">—</span>
+          <span style="color:rgba(247,242,234,0.8); font-size:1rem; line-height:1.65;">Lê, grifa, revisa… e mesmo assim, esquece tudo pouco tempo depois.</span>
+        </div>
+        <div style="display:flex; gap:1rem; align-items:flex-start; padding:1.2rem 1.5rem; background:rgba(255,255,255,0.03); border-left:2px solid rgba(194,91,58,0.35);">
+          <span style="color:var(--rust); flex-shrink:0; font-size:1.1rem;">—</span>
+          <span style="color:rgba(247,242,234,0.8); font-size:1rem; line-height:1.65;">Vê outras pessoas avançando e começa a se perguntar: <strong style="color:var(--parchment);">"Será que o problema sou eu?"</strong></span>
+        </div>
+        <div style="display:flex; gap:1rem; align-items:flex-start; padding:1.2rem 1.5rem; background:rgba(255,255,255,0.03); border-left:2px solid rgba(194,91,58,0.35);">
+          <span style="color:var(--rust); flex-shrink:0; font-size:1.1rem;">—</span>
+          <span style="color:rgba(247,242,234,0.8); font-size:1rem; line-height:1.65;">Pode estudar 6, 8, 10 horas por dia — e ainda assim focar no que não cai, revisar errado, esquecer rápido, não saber fazer prova.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUSTO DE CONTINUAR -->
+    <div class="appear" style="margin-bottom:5rem; padding:3rem; background:rgba(194,91,58,0.06); border:1px solid rgba(194,91,58,0.2); border-radius:2px;">
+      <div class="mono" style="color:var(--rust); margin-bottom:1rem;">O custo de continuar assim</div>
+      <p style="font-family:'Cormorant Garamond',serif; font-size:clamp(1.4rem,3vw,2rem); font-weight:700; color:var(--parchment); line-height:1.3; margin-bottom:1.5rem;">
+        Daqui a alguns meses, tudo continua igual:
+      </p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+        <div style="display:flex; gap:0.7rem; align-items:center; font-size:0.9rem; color:rgba(247,242,234,0.65);">
+          <span style="color:var(--rust);">❌</span> mesmas dúvidas
+        </div>
+        <div style="display:flex; gap:0.7rem; align-items:center; font-size:0.9rem; color:rgba(247,242,234,0.65);">
+          <span style="color:var(--rust);">❌</span> mesma frustração
+        </div>
+        <div style="display:flex; gap:0.7rem; align-items:center; font-size:0.9rem; color:rgba(247,242,234,0.65);">
+          <span style="color:var(--rust);">❌</span> sensação de estar atrasado
+        </div>
+        <div style="display:flex; gap:0.7rem; align-items:center; font-size:0.9rem; color:rgba(247,242,234,0.65);">
+          <span style="color:var(--rust);">❌</span> mais um ano perdido tentando medicina
+        </div>
+      </div>
+    </div>
+
+    <!-- ERRO INVISÍVEL / QUEBRA DE CRENÇA -->
+    <div class="appear">
+      <div class="mono" style="color:var(--rust); margin-bottom:1rem;">O erro invisível</div>
+      <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,4vw,3.5rem); font-weight:700; color:var(--parchment); line-height:1.15; margin-bottom:1.5rem;">
+        O maior erro não é estudar pouco.<br>É estudar <em style="color:var(--amber);">sem estratégia.</em>
+      </h2>
+      <p style="color:var(--smoke); font-size:1rem; line-height:1.8; max-width:600px;">
+        O problema nunca foi sua inteligência, nem seu esforço. Foi que ninguém nunca te ensinou 
+        <strong style="color:var(--parchment);">o que estudar, como estudar e por que estudar daquele jeito.</strong> 
+        E sem isso, você está só gastando energia no lugar errado.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SOLUÇÃO ══ -->
+<section style="padding:7rem 4rem; background:var(--ink); border-top:1px solid rgba(255,255,255,0.04);">
+  <div style="max-width:780px; margin:0 auto;">
+    <div class="appear" style="margin-bottom:4rem;">
+      <div class="mono" style="color:var(--rust); margin-bottom:1rem;">A solução</div>
+      <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,5vw,4rem); font-weight:700; color:var(--parchment); line-height:1.1; margin-bottom:1.5rem;">
+        Foi exatamente por isso que<br>eu criei o <em style="color:var(--amber);">e-book.</em>
+      </h2>
+      <p style="color:var(--smoke); font-size:1rem; line-height:1.8; max-width:560px; margin-bottom:2.5rem;">
+        Um guia direto ao ponto, sem enrolação e sem teoria inútil, que mostra como aprender de verdade, memorizar sem esquecer e melhorar seu desempenho em prova.
+      </p>
+      <div style="display:flex; flex-direction:column; gap:0.7rem;">
+        <div style="display:flex; gap:0.8rem; align-items:center; font-size:0.95rem; color:rgba(247,242,234,0.85);">
+          <span style="color:var(--rust); font-weight:700;">→</span> Como aprender de verdade
+        </div>
+        <div style="display:flex; gap:0.8rem; align-items:center; font-size:0.95rem; color:rgba(247,242,234,0.85);">
+          <span style="color:var(--rust); font-weight:700;">→</span> Como memorizar sem esquecer
+        </div>
+        <div style="display:flex; gap:0.8rem; align-items:center; font-size:0.95rem; color:rgba(247,242,234,0.85);">
+          <span style="color:var(--rust); font-weight:700;">→</span> Como estudar com eficiência real
+        </div>
+        <div style="display:flex; gap:0.8rem; align-items:center; font-size:0.95rem; color:rgba(247,242,234,0.85);">
+          <span style="color:var(--rust); font-weight:700;">→</span> Como melhorar seu desempenho em prova
+        </div>
+      </div>
+    </div>
+
+    <!-- MÉTODO RIZE DESTAQUE -->
+    <div class="appear" style="border:1px solid rgba(194,91,58,0.3); border-radius:2px; overflow:hidden;">
+      <div style="background:var(--rust); padding:1.2rem 2rem;">
+        <div class="mono" style="color:rgba(255,255,255,0.7); margin-bottom:0.3rem;">O método por trás do e-book</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; font-weight:700; color:white; letter-spacing:0.05em;">Método RIZE</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; background:var(--ink-mid);">
+        <div style="padding:2rem 1.5rem; border-right:1px solid rgba(255,255,255,0.06);">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:0.65rem; font-weight:700; color:var(--rust); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.6rem;">Eficiência</div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:700; color:var(--parchment); margin-bottom:0.5rem;">Aprender mais em menos tempo</div>
+          <div style="font-size:0.8rem; color:var(--smoke); line-height:1.5;">Foco no que realmente importa para a prova.</div>
+        </div>
+        <div style="padding:2rem 1.5rem; border-right:1px solid rgba(255,255,255,0.06);">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:0.65rem; font-weight:700; color:var(--rust); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.6rem;">Resiliência</div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:700; color:var(--parchment); margin-bottom:0.5rem;">Consistência mesmo sem motivação</div>
+          <div style="font-size:0.8rem; color:var(--smoke); line-height:1.5;">Sistemas que funcionam quando o ânimo falha.</div>
+        </div>
+        <div style="padding:2rem 1.5rem;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:0.65rem; font-weight:700; color:var(--rust); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.6rem;">Expertise</div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:1.3rem; font-weight:700; color:var(--parchment); margin-bottom:0.5rem;">Saber fazer prova de verdade</div>
+          <div style="font-size:0.8rem; color:var(--smoke); line-height:1.5;">Do conteúdo ao gabarito, com método.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUTORIDADE -->
+    <div class="appear" style="margin-top:3.5rem; display:flex; gap:1.5rem; align-items:flex-start; padding:2rem; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06);">
+      <div style="font-size:2.5rem; flex-shrink:0;">👨‍🏫</div>
+      <div>
+        <div class="mono" style="color:var(--rust); margin-bottom:0.6rem;">Mais de 10 anos ensinando</div>
+        <p style="color:rgba(247,242,234,0.8); font-size:0.95rem; line-height:1.7;">
+          Depois de mais de 10 anos ensinando alunos, o Prof. Boechat percebeu um padrão claro: 
+          <strong style="color:var(--parchment);">quem passa não estuda mais — estuda melhor.</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CHAPTERS ══ -->
+<section class="chapters" id="capítulos">
+  <div class="section-label appear">
+    <div class="mono">Prova parcial · O que está dentro</div>
+    <h2>Seis capítulos.<br>Seis <em>viradas reais.</em></h2>
+    <p>Cada capítulo ataca um erro real que está te custando aprovação. Clique para ver um aperitivo — o conteúdo completo está no e-book.</p>
+  </div>
+
+  <div class="chapters-list">
+
+    <!-- CAP 1 -->
+    <div class="chapter-item appear" onclick="toggleChapter(this)">
+      <div class="ch-num">01</div>
+      <div class="ch-body">
+        <div class="ch-tag">Capítulo 1</div>
+        <div class="ch-title">"Por que estudar é tão difícil?"</div>
+        <div class="ch-subtitle">Energia, dopamina e a ciência da procrastinação</div>
+      </div>
+      <div class="ch-arrow">›</div>
+    </div>
+    <div class="ch-teaser">
+      <div class="ch-teaser-inner">
+        <div class="ch-teaser-problem">
+          <div class="ch-teaser-bullet"></div>
+          <div class="ch-teaser-text">Estudar consome energia real — é um processo ativo que aciona sistemas cerebrais específicos. Não é fraqueza: é neurobiologia.</div>
+        </div>
+        <div class="ch-teaser-problem">
+          <div class="ch-teaser-bullet"></div>
+          <div class="ch-teaser-text">Seu celular compete com o conteúdo <strong>pela mesma dopamina.</strong> E ganha toda vez que você não souber como lidar com isso.</div>
+        </div>
+        <div class="ch-teaser-blur">
+          <div class="ch-teaser-blur-text">Procrastinação não é preguiça. É um problema de regulação temporal da dopamina. A solução não é ter mais força de vontade — isso é um mito. A solução real é redesenhar seu ambiente e criar sistemas que trabalham a seu favor, não contra você. No capítulo 1 você aprende exatamente como fazer isso em 3 passos práticos baseados em pesquisa recente.</div>
+          <div class="ch-teaser-lock">
+            <div class="ch-teaser-lock-icon">🔒</div>
+            <div class="ch-teaser-lock-text">Solução completa no e-book</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAP 2 -->
+    <div class="chapter-item appear delay-1" onclick="toggleChapter(this)">
+      <div class="ch-num">02</div>
+      <div class="ch-body">
+        <div class="ch-tag">Capítulo 2</div>
+        <div class="ch-title">"Eu não consigo me concentrar"</div>
+        <div class="ch-subtitle">Os três inimigos do foco — e como derrotá-los</div>
+      </div>
+      <div class="ch-arrow">›</div>
+    </div>
+    <div class="ch-teaser">
+      <div class="ch-teaser-inner">
+        <div class="ch-teaser-problem">
+          <div class="ch-teaser-bullet"></div>
+          <div class="ch-teaser-text">Seu celular não precisa tocar para te sabotar. Só de <strong>saber que ele está por perto,</strong> sua capacidade de concentração cai até 40%.</div>
+        </div>
+        <div class="ch-teaser-problem">
+          <div class="ch-teaser-bullet"></div>
+          <div class="ch-teaser-text">Ansiedade e foco disputam a mesma "banda larga" cognitiva. Quanto mais ansioso você está, menos espaço sobra para aprender.</div>
+        </div>
+        <div class="ch-teaser-blur">
+          <div class="ch-teaser-blur-text">Foco não é um dom com que você nasce. É uma habilidade construída em sessões progressivas de 20, 30, 45 minutos. O capítulo 2 mostra o protocolo exato de como treinar essa capacidade do zero, mesmo que hoje você não consiga ficar 5 minutos sem se distrair. Inclui estratégias de ambiente que você pode implementar ainda hoje.</div>
+          <div class="ch-teaser-lock">
+            <div class="ch-teaser-lock-icon">🔒</div>
+            <div class="ch-teaser-lock-text">Protocolo completo no e-book</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAP 3 -->
+    <div class="chapter-item appear delay-2" onclick="toggleChapter(this)">
+      <div class="ch-num">03</div>
+      <div class="ch-body">
+        <div class="ch-tag">Capítulo 3</div>
+        <div class="ch-title">"Estudar é muito chato"</div>
+        <div class="ch-subtitle">Por que o tédio acontece — e como virar essa chave</div>
+      </div>
+      <div class="ch-arrow">›</div>
+    </div>
+    <div class="ch-teaser">
+      <div class="ch-teaser-inner">
+        <div class="ch-teaser-problem">
+          <div class="ch-teaser-bullet"></div>
+          <div class="ch-teaser-text">Seu cérebro resiste ao que não entende. Não é preguiça — é <strong>proteção contra o gasto energético</strong> de processar algo novo.</div>
+        </div>
+        <div class="ch-teaser-problem">
+          <div class="ch-teaser-bullet"></div>
+          <div class="ch-teaser-text">Você acha chato porque não enxerga por que aquilo importa. Está memorizando palavras, não aprendendo conceitos.</div>
+        </div>
+        <div class="ch-teaser-blur">
+          <div class="ch-teaser-blur-text">Aprendizagem significativa conecta o conteúdo novo ao que você já sabe. Isso cria conexões neurais mais fortes e transforma o estudo de "obrigação" em algo genuinamente interessante. O capítulo 3 ensina a técnica de ancoragem conceitual que qualquer conteúdo — mesmo os mais áridos — pode se tornar envolvente.</div>
+          <div class="ch-teaser-lock">
+            <div class="ch-teaser-lock-icon">🔒</div>
+            <div class="ch-teaser-lock-text">Técnica completa no e-book</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAP 4 -->
+    <div class="chapter-item appear delay-3" onclick="toggleChapter(this)">
+      <div class="ch-num">04</div>
+      <div class="ch-body">
+        <div class="ch-tag">Capítulo 4</div>
+        <div class="ch-title">"É muita coisa pra estudar"</div>
+        <div class="ch-subtitle">Sobrecarga cognitiva, foco e o poder do espaçamento</div>
+      </div>
+      <div class="ch-arrow">›</div>
+    </div>
+    <div class="ch-teaser">
+      <div class="ch-teaser-inner">
+        <div class="ch-teaser-problem">
+          <div class="ch-teaser-bullet"></div>
+          <div class="ch-teaser-text">Sua memória de trabalho aguenta apenas <strong>5 a 9 itens simultâneos.</strong> Estudar tudo de uma vez não é eficiência — é sobrecarga.</div>
+        </div>
+        <div class="ch-teaser-problem">
+          <div class="ch-teaser-bullet"></div>
+          <div class="ch-teaser-text">Você pode estudar 8 horas e aprender menos do que alguém que estuda 2 horas com foco. A diferença é de 300 a 400% no aprendizado.</div>
+        </div>
+        <div class="ch-teaser-blur">
+          <div class="ch-teaser-blur-text">Spaced learning é comprovadamente mais eficaz que marathon study sessions. O capítulo 4 apresenta o sistema de priorização que o Prof. Boechat usa com seus alunos para transformar uma montanha de conteúdo em um caminho claro de domínio progressivo — criando momentum em vez de ansiedade.</div>
+          <div class="ch-teaser-lock">
+            <div class="ch-teaser-lock-icon">🔒</div>
+            <div class="ch-teaser-lock-text">Sistema completo no e-book</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAP 5 -->
+    <div class="chapter-item appear" onclick="toggleChapter(this)">
+      <div class="ch-num">05</div>
+      <div class="ch-body">
+        <div class="ch-tag">Capítulo 5</div>
+        <div class="ch-title">"Eu estudo e esqueço tudo"</div>
+        <div class="ch-subtitle">A ilusão do aprendizado passivo e a Curva do Esquecimento</div>
+      </div>
+      <div class="ch-arrow">›</div>
+    </div>
+    <div class="ch-teaser">
+      <div class="ch-teaser-inner">
+        <div class="ch-teaser-problem">
+          <div class="ch-teaser-bullet"></div>
+          <div class="ch-teaser-text"><strong>Reler é uma ilusão.</strong> Quando você relê, cria familiaridade — não memória de longo prazo. Você reconhece, mas não retém.</div>
+        </div>
+        <div class="ch-teaser-problem">
+          <div class="ch-teaser-bullet"></div>
+          <div class="ch-teaser-text">Sem revisão no dia certo, você perde 75% do conteúdo em apenas 3 dias. Não é memória ruim — é falta de sistema.</div>
+        </div>
+        <div class="ch-teaser-blur">
+          <div class="ch-teaser-blur-text">A prática de recuperação (retrieval practice) resulta em retenção 2 a 3 vezes maior do que reler. A repetição espaçada multiplica isso em 5 a 10 vezes. O capítulo 5 entrega o calendário de revisão estruturado do Método RIZE e ensina a diferença entre reconhecimento e recall — a distinção que muda tudo na hora da prova.</div>
+          <div class="ch-teaser-lock">
+            <div class="ch-teaser-lock-icon">🔒</div>
+            <div class="ch-teaser-lock-text">Calendário e sistema no e-book</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAP 6 -->
+    <div class="chapter-item appear delay-1" onclick="toggleChapter(this)">
+      <div class="ch-num">06</div>
+      <div class="ch-body">
+        <div class="ch-tag">Capítulo 6 + Conclusão</div>
+        <div class="ch-title">"Acho que não sou capaz"</div>
+        <div class="ch-subtitle">Mentalidade fixa vs. crescimento — e os 3 pilares do RIZE</div>
+      </div>
+      <div class="ch-arrow">›</div>
+    </div>
+    <div class="ch-teaser">
+      <div class="ch-teaser-inner">
+        <div class="ch-teaser-problem">
+          <div class="ch-teaser-bullet"></div>
+          <div class="ch-teaser-text">Sucesso acadêmico é <strong>60% método, 30% esforço e apenas 10% inteligência bruta.</strong> Você não é incapaz — está mal treinado.</div>
+        </div>
+        <div class="ch-teaser-problem">
+          <div class="ch-teaser-bullet"></div>
+          <div class="ch-teaser-text">Mentalidade de crescimento não é autoajuda. É um padrão neurológico aprendível que impacta diretamente sua velocidade de aprendizado.</div>
+        </div>
+        <div class="ch-teaser-blur">
+          <div class="ch-teaser-blur-text">O capítulo final apresenta os 3 pilares integrados do Método RIZE — Eficiência, Resiliência e Expertise — e o próximo passo concreto para quem quer ir além do e-book e ter acompanhamento personalizado na jornada até a aprovação em medicina.</div>
+          <div class="ch-teaser-lock">
+            <div class="ch-teaser-lock-icon">🔒</div>
+            <div class="ch-teaser-lock-text">Solução completa no e-book</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ MID-PAGE URGÊNCIA CTA ══ -->
+<section style="background:var(--ink-soft); padding:4rem; text-align:center; border-top:1px solid rgba(194,91,58,0.15); border-bottom:1px solid rgba(194,91,58,0.15);">
+  <div class="appear" style="max-width:640px; margin:0 auto;">
+    <p style="font-family:'Cormorant Garamond',serif; font-size:clamp(1.5rem,3vw,2.2rem); font-weight:700; color:var(--parchment); line-height:1.3; margin-bottom:1rem;">
+      Você pode continuar fazendo o que sempre fez…<br>e ter o <em style="color:var(--rust);">mesmo resultado.</em>
+    </p>
+    <p style="color:var(--smoke); font-size:0.95rem; line-height:1.7; margin-bottom:2rem;">
+      Ou pode mudar o jeito que estuda — e finalmente avançar. A ciência já sabe o que funciona. Agora você também pode saber.
+    </p>
+    <a href="https://pay.hotmart.com/X105392974X" class="cta-main">Quero estudar certo agora →</a>
+  </div>
+</section>
+
+<!-- ══ SCIENCE CALLOUT ══ -->
+<section class="science-callout">
+  <div class="science-inner">
+    <div class="sci-left appear">
+      <div class="mono">Respaldo científico</div>
+      <h2>Não é opinião.<br>É <em>neurociência.</em></h2>
+      <p>Cada técnica apresentada no e-book é sustentada por pesquisas publicadas em periódicos científicos de referência mundial. O Prof. Boechat não ensina o que "funcionou pra ele" — ensina o que a ciência prova que funciona.</p>
+    </div>
+    <div class="sci-right appear delay-2">
+      <div class="sci-card">
+        <div class="sci-card-label">Prática de Recuperação</div>
+        <div class="sci-card-stat">2–3×</div>
+        <div class="sci-card-desc">mais retenção versus reler o material — Springer Nature, 2025</div>
+      </div>
+      <div class="sci-card">
+        <div class="sci-card-label">Repetição Espaçada</div>
+        <div class="sci-card-stat">5–10×</div>
+        <div class="sci-card-desc">mais memória de longo prazo versus estudar tudo de uma vez — Nature Reviews Psychology, 2022</div>
+      </div>
+      <div class="sci-card">
+        <div class="sci-card-label">Foco vs. Multitarefa</div>
+        <div class="sci-card-stat">+400%</div>
+        <div class="sci-card-desc">de aprendizado em sessões concentradas — Frontiers in Human Neuroscience, 2016</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BEFORE / AFTER ══ -->
+<section class="compare appear">
+  <div style="text-align:center; margin-bottom:1rem;">
+    <div class="mono" style="color:var(--rust); justify-content:center; display:flex; align-items:center; gap:0.6rem;">
+      <span style="display:block;width:20px;height:1px;background:var(--rust)"></span>
+      Antes e depois do e-book
+      <span style="display:block;width:20px;height:1px;background:var(--rust)"></span>
+    </div>
+    <h2 class="serif" style="font-size:clamp(2rem,4vw,3.2rem);font-weight:700;color:var(--parchment);margin-top:0.8rem;line-height:1.2;">Dois estudantes.<br>Mesmo conteúdo. <em style="color:var(--amber)">Resultados opostos.</em></h2>
+  </div>
+  <div class="compare-grid">
+    <div class="compare-col before">
+      <div class="compare-col-label">Sem o método</div>
+      <div class="compare-items">
+        <div class="compare-item">Relê o conteúdo 3 vezes e sente que aprendeu</div>
+        <div class="compare-item">Estuda 8 horas com o celular por perto</div>
+        <div class="compare-item">Tenta absorver tudo de uma vez, entra em colapso</div>
+        <div class="compare-item">Não revisa no tempo certo, esquece 75% em 3 dias</div>
+        <div class="compare-item">Se culpa pela procrastinação, perde mais tempo</div>
+        <div class="compare-item">Acredita que o problema é falta de talento</div>
+      </div>
+    </div>
+    <div class="compare-divider"></div>
+    <div class="compare-col after">
+      <div class="compare-col-label">Com o método</div>
+      <div class="compare-items">
+        <div class="compare-item">Pratica recuperação ativa: testa a si mesmo sem consultar o material</div>
+        <div class="compare-item">Estuda 2 horas em bloco limpo, sem distrações</div>
+        <div class="compare-item">Prioriza um tópico por vez, cria momentum real</div>
+        <div class="compare-item">Usa repetição espaçada: revisa no tempo certo, retém tudo</div>
+        <div class="compare-item">Entende a neurologia da procrastinação e redesenha o ambiente</div>
+        <div class="compare-item">Sabe que o problema era o método — e agora tem o correto</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CURIOSITY HOOK ══ -->
+<section class="hook" id="dentro">
+  <h2 class="appear">O que você vai descobrir<br>dentro do <em>e-book.</em></h2>
+
+  <div class="hook-list appear delay-1">
+    <div class="hook-item">
+      <div class="hook-item-num">01</div>
+      <div class="hook-item-text">Por que <strong>reler é a técnica de estudo mais ineficiente</strong> que existe — e o que usar no lugar</div>
+    </div>
+    <div class="hook-item">
+      <div class="hook-item-num">02</div>
+      <div class="hook-item-text">O erro de ambiente que <strong>sabota sua concentração em 40%</strong> sem você perceber</div>
+    </div>
+    <div class="hook-item">
+      <div class="hook-item-num">03</div>
+      <div class="hook-item-text">A diferença entre <strong>reconhecimento e recall</strong> — e por que isso decide se você passa ou não</div>
+    </div>
+    <div class="hook-item">
+      <div class="hook-item-num">04</div>
+      <div class="hook-item-text">Como transformar <strong>qualquer conteúdo chato em algo que faz sentido</strong> com uma técnica de 2 perguntas</div>
+    </div>
+    <!-- BLURRED ITEMS -->
+    <div class="hook-blur-item">
+      <div class="hook-blur-text">O calendário de revisão exato que o Prof. Boechat usa com seus alunos para zerar a Curva do Esquecimento</div>
+      <div class="hook-lock-overlay">
+        <div class="hook-lock-badge">🔒 No e-book</div>
+      </div>
+    </div>
+    <div class="hook-blur-item">
+      <div class="hook-blur-text">Como construir foco de 20 minutos até 2 horas contínuas — o protocolo progressivo do RIZE</div>
+      <div class="hook-lock-overlay">
+        <div class="hook-lock-badge">🔒 No e-book</div>
+      </div>
+    </div>
+    <div class="hook-blur-item">
+      <div class="hook-blur-text">A equação do sucesso acadêmico e por que 90% das pessoas focam na parte errada</div>
+      <div class="hook-lock-overlay">
+        <div class="hook-lock-badge">🔒 No e-book</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hook-cta appear">
+    <a href="https://pay.hotmart.com/X105392974X" class="cta-main">Quero desbloquear tudo →</a>
+  </div>
+</section>
+
+<!-- ══ CURVE VISUAL ══ -->
+<section class="curve-section appear">
+  <div class="curve-inner">
+    <div class="mono" style="color:var(--rust); justify-content:center; display:flex; align-items:center; gap:0.6rem; margin-bottom:1.2rem;">
+      <span style="display:block;width:20px;height:1px;background:var(--rust)"></span>
+      A curva do esquecimento
+      <span style="display:block;width:20px;height:1px;background:var(--rust)"></span>
+    </div>
+    <h2>Sem revisão, <em>tudo some.</em></h2>
+    <p>Ebbinghaus descobriu isso no século XIX. Você ainda ignora no século XXI.</p>
+
+    <div class="curve-chart" id="curveChart">
+      <div class="curve-bars" id="curveBars">
+        <div class="curve-bar-wrap">
+          <div class="curve-bar-pct" id="p0">100%</div>
+          <div class="curve-bar" id="b0" style="height:0;background:var(--rust);"></div>
+          <div class="curve-bar-label">Dia 1</div>
+        </div>
+        <div class="curve-bar-wrap">
+          <div class="curve-bar-pct" id="p1">50%</div>
+          <div class="curve-bar" id="b1" style="height:0;background:var(--amber);"></div>
+          <div class="curve-bar-label">Dia 2</div>
+        </div>
+        <div class="curve-bar-wrap">
+          <div class="curve-bar-pct" id="p2">25%</div>
+          <div class="curve-bar" id="b2" style="height:0;background:#C27040;"></div>
+          <div class="curve-bar-label">Dia 3</div>
+        </div>
+        <div class="curve-bar-wrap">
+          <div class="curve-bar-pct" id="p3">5%</div>
+          <div class="curve-bar" id="b3" style="height:0;background:rgba(255,255,255,0.15);"></div>
+          <div class="curve-bar-label">Dia 7</div>
+        </div>
+      </div>
+      <div class="curve-line"></div>
+    </div>
+
+    <p class="curve-caption">
+      Em 7 dias, <strong>95% do que você estudou hoje já sumiu</strong> — se você não souber quando e como revisar.<br>
+      O e-book entrega o sistema de revisão que inverte esse gráfico.
+    </p>
+  </div>
+</section>
+
+<!-- ══ BONUS SECTION ══ -->
+<section id="bonus" style="background:var(--ink); padding:7rem 4rem; border-top:1px solid rgba(255,255,255,0.04);">
+  <div class="appear" style="text-align:center; margin-bottom:4rem;">
+    <div class="mono" style="color:var(--amber); display:flex; align-items:center; justify-content:center; gap:0.6rem; margin-bottom:1rem;">
+      <span style="display:block;width:20px;height:1px;background:var(--amber)"></span>
+      Bônus exclusivos · Incluídos sem custo adicional
+      <span style="display:block;width:20px;height:1px;background:var(--amber)"></span>
+    </div>
+    <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,5vw,4rem); font-weight:700; color:var(--parchment); line-height:1.1; margin-bottom:1rem;">
+      Dois bônus que valem<br><em style="color:var(--amber);">R$194 a mais.</em>
+    </h2>
+    <p style="color:var(--smoke); font-size:1rem; line-height:1.7; max-width:520px; margin:0 auto;">
+      Cada bônus é vendido separadamente a <strong style="color:var(--parchment);">R$97,00</strong>. Com o e-book, você leva os dois <strong style="color:var(--amber);">sem pagar nada a mais.</strong>
+    </p>
+  </div>
+
+  <!-- BONUS CARDS -->
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:2px; max-width:1000px; margin:0 auto 5rem;" class="bonus-grid appear">
+
+    <!-- BÔNUS 1 -->
+    <div class="bonus-card" id="bonusCard1">
+      <div class="bonus-card-header">
+        <div class="bonus-tag">Bônus 01</div>
+        <div class="bonus-value-badge">Valor: R$97</div>
+      </div>
+      <div class="bonus-icon">🧠</div>
+      <h3 class="bonus-title">Sistema Inteligente<br>de Revisão</h3>
+      <p class="bonus-desc">A maioria dos alunos estuda… e esquece. Não por falta de esforço — mas porque <strong>revisa errado.</strong></p>
+      <div class="bonus-items">
+        <div class="bonus-item">→ Como revisar no momento certo (antes de esquecer)</div>
+        <div class="bonus-item">→ Como fixar o conteúdo de forma duradoura</div>
+        <div class="bonus-item">→ Como parar de reestudar tudo do zero</div>
+      </div>
+      <p class="bonus-tagline">Sem acúmulo. Sem desperdício de tempo.</p>
+      <button class="bonus-preview-btn" onclick="openPreview(1)">Ver demonstração ↓</button>
+    </div>
+
+    <!-- BÔNUS 2 -->
+    <div class="bonus-card" id="bonusCard2">
+      <div class="bonus-card-header">
+        <div class="bonus-tag">Bônus 02</div>
+        <div class="bonus-value-badge">Valor: R$97</div>
+      </div>
+      <div class="bonus-icon">📋</div>
+      <h3 class="bonus-title">Protocolo RIZE de<br>Estudo Correto</h3>
+      <p class="bonus-desc">Saber o que fazer muda tudo. Mas saber se você está fazendo certo <strong>muda o jogo.</strong></p>
+      <div class="bonus-items">
+        <div class="bonus-item">→ Hábitos diários, semanais e mensais do estudo correto</div>
+        <div class="bonus-item">→ Sistema para medir seu desempenho com precisão</div>
+        <div class="bonus-item">→ Padrão claro do que é estudar certo de verdade</div>
+      </div>
+      <p class="bonus-tagline">Você deixa de estudar no automático — e passa a estudar com consciência.</p>
+      <button class="bonus-preview-btn" onclick="openPreview(2)">Ver demonstração ↓</button>
+    </div>
+  </div>
+
+  <!-- BONUS VALUE STACK -->
+  <div class="appear" style="max-width:540px; margin:0 auto; border:1px solid rgba(212,146,74,0.2); border-radius:2px; overflow:hidden;">
+  <!-- INTRO TEXT BEFORE VALUE BOX -->
+  <div class="appear" style="max-width:540px; margin:0 auto 3rem; text-align:center;">
+    <div class="book-mockup" style="margin-bottom:2rem;">
+      <div class="book-cover">
+        <div class="book-cover-icon">🧠</div>
+        <div class="book-cover-title">Como Parar de Estudar Errado</div>
+        <div class="book-cover-divider"></div>
+        <div class="book-cover-author">Prof. Boechat · Método RIZE</div>
+      </div>
+    </div>
+    <div class="book-cta-label mono" style="margin-bottom:0.8rem;">Acesso imediato · E-book digital + 2 bônus</div>
+    <h2 class="book-cta-title" style="font-size:clamp(2rem,4vw,3.2rem); margin-bottom:1rem;">Pare de estudar<br>errado <em>hoje.</em></h2>
+    <p class="book-cta-sub" style="margin-bottom:0;">
+      6 capítulos. Décadas de neurociência. O guia definitivo para quem quer estudar <strong>com método, com resultado e sem desperdiçar mais um ano.</strong>
+    </p>
+  </div>
+
+  <!-- VALUE STACK BOX -->
+  <div class="appear delay-1" style="max-width:540px; margin:0 auto; border:1px solid rgba(212,146,74,0.2); border-radius:2px; overflow:hidden;">
+    <div style="background:rgba(212,146,74,0.06); padding:1.5rem 2rem; border-bottom:1px solid rgba(212,146,74,0.15);">
+      <div class="mono" style="color:var(--amber); margin-bottom:1.2rem;">O que você leva</div>
+      <div class="value-row">
+        <span>E-book: Como Parar de Estudar Errado</span>
+        <span style="color:var(--smoke);">R$297</span>
+      </div>
+      <div class="value-row">
+        <span>Bônus 01: Sistema Inteligente de Revisão</span>
+        <span style="color:var(--smoke);">R$97</span>
+      </div>
+      <div class="value-row">
+        <span>Bônus 02: Protocolo RIZE de Estudo Correto</span>
+        <span style="color:var(--smoke);">R$97</span>
+      </div>
+    </div>
+    <div style="background:rgba(212,146,74,0.12); padding:1.5rem 2rem; text-align:center;">
+      <div style="margin-bottom:1rem;">
+        <div style="font-size:0.7rem; color:var(--smoke); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.4rem;">Valor total</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:400; color:rgba(154,136,120,0.6); position:relative; display:inline-block;">
+          R$491,00
+          <span style="position:absolute; left:0; right:0; top:50%; height:1px; background:rgba(154,136,120,0.5); display:block;"></span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:0.7rem; color:var(--amber); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.4rem;">Você paga apenas</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:3.5rem; font-weight:700; color:var(--parchment); line-height:1;">R$97,00</div>
+        <div style="font-size:0.85rem; color:var(--smoke); margin-top:0.5rem;">ou em <strong style="color:var(--parchment);">12× de R$10,03</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="appear" style="max-width:540px; margin:2.5rem auto 0; text-align:center;">
+    <a href="https://pay.hotmart.com/X105392974X" class="cta-main" style="font-size:1rem; padding:1.2rem 4rem; display:inline-block;">
+      Quero o e-book agora →
+    </a>
+    <div style="display:flex; justify-content:center; gap:2rem; flex-wrap:wrap; margin-top:1.2rem;">
+      <div style="display:flex; align-items:center; gap:0.4rem; font-size:0.78rem; color:rgba(247,242,234,0.5);">✓ Acesso imediato</div>
+      <div style="display:flex; align-items:center; gap:0.4rem; font-size:0.78rem; color:rgba(247,242,234,0.5);">✓ 100% digital</div>
+      <div style="display:flex; align-items:center; gap:0.4rem; font-size:0.78rem; color:rgba(247,242,234,0.5);">✓ + 2 bônus incluídos</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══ OBJEÇÕES / FAQ ══ -->
+<section style="padding:7rem 4rem; background:var(--ink-mid); border-top:1px solid rgba(255,255,255,0.04);">
+  <div style="max-width:780px; margin:0 auto;">
+    <div class="appear" style="text-align:center; margin-bottom:4rem;">
+      <div class="mono" style="color:var(--rust); margin-bottom:1rem;">Perguntas frequentes</div>
+      <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,4vw,3.2rem); font-weight:700; color:var(--parchment); line-height:1.1;">
+        Suas dúvidas <em style="color:var(--amber);">respondidas.</em>
+      </h2>
+    </div>
+
+    <div class="appear" style="display:flex; flex-direction:column; gap:2px;">
+
+      <div style="background:var(--ink-soft); border:1px solid rgba(255,255,255,0.06); padding:1.8rem 2rem;">
+        <div style="font-weight:600; color:var(--parchment); margin-bottom:0.6rem; font-size:0.95rem;">"Estudo e esqueço pouco tempo depois. É possível corrigir isso?"</div>
+        <div style="color:var(--smoke); font-size:0.9rem; line-height:1.7;">Sim. O problema normalmente não é memória ruim, e sim método ruim. Você vai aprender a revisar e memorizar corretamente.</div>
+      </div>
+
+      <div style="background:var(--ink-soft); border:1px solid rgba(255,255,255,0.06); padding:1.8rem 2rem;">
+        <div style="font-weight:600; color:var(--parchment); margin-bottom:0.6rem; font-size:0.95rem;">"É muita coisa para estudar. Tem como ser menos cansativo?"</div>
+        <div style="color:var(--smoke); font-size:0.9rem; line-height:1.7;">Sim. Você precisa selecionar melhor o conteúdo, criar rotina sustentável e parar de estudar sem estratégia.</div>
+      </div>
+
+      <div style="background:var(--ink-soft); border:1px solid rgba(255,255,255,0.06); padding:1.8rem 2rem;">
+        <div style="font-weight:600; color:var(--parchment); margin-bottom:0.6rem; font-size:0.95rem;">"Mas eu já sei a matéria. Que benefício terei?"</div>
+        <div style="color:var(--smoke); font-size:0.9rem; line-height:1.7;">Se você já soubesse tudo que precisa, provavelmente já teria passado. O problema normalmente não é conteúdo — é execução.</div>
+      </div>
+
+      <div style="background:var(--ink-soft); border:1px solid rgba(194,91,58,0.15); padding:1.8rem 2rem;">
+        <div style="font-weight:600; color:var(--parchment); margin-bottom:0.6rem; font-size:0.95rem;">"É caro…"</div>
+        <div style="color:var(--smoke); font-size:0.9rem; line-height:1.7;">Quanto custa mais um ano sem passar? Tempo, dinheiro, emocional e pressão. <strong style="color:var(--parchment);">Esse é o preço real de continuar sem método.</strong></div>
+      </div>
+
+      <div style="background:var(--ink-soft); border:1px solid rgba(255,255,255,0.06); padding:1.8rem 2rem;">
+        <div style="font-weight:600; color:var(--parchment); margin-bottom:0.6rem; font-size:0.95rem;">"Já tentei de tudo. Duvido que funcione."</div>
+        <div style="color:var(--smoke); font-size:0.9rem; line-height:1.7;">Às vezes você não precisa de mais esforço. Precisa de direção. Isso é exatamente o que este material oferece.</div>
+      </div>
+
+      <div style="background:var(--ink-soft); border:1px solid rgba(255,255,255,0.06); padding:1.8rem 2rem;">
+        <div style="font-weight:600; color:var(--parchment); margin-bottom:0.6rem; font-size:0.95rem;">"Preciso estudar muitas horas por dia?"</div>
+        <div style="color:var(--smoke); font-size:0.9rem; line-height:1.7;">Não necessariamente. Eficiência importa mais do que quantidade. O método RIZE é construído exatamente em torno disso.</div>
+      </div>
+
+      <div style="background:var(--ink-soft); border:1px solid rgba(255,255,255,0.06); padding:1.8rem 2rem;">
+        <div style="font-weight:600; color:var(--parchment); margin-bottom:0.6rem; font-size:0.95rem;">"Isso serve só para medicina?"</div>
+        <div style="color:var(--smoke); font-size:0.9rem; line-height:1.7;">Não. Serve para qualquer vestibular ou concurso, mas foi pensado especialmente para quem busca alta performance em provas de saúde.</div>
+      </div>
+
+      <div style="background:var(--ink-soft); border:1px solid rgba(255,255,255,0.06); padding:1.8rem 2rem;">
+        <div style="font-weight:600; color:var(--parchment); margin-bottom:0.6rem; font-size:0.95rem;">"Vou receber acesso imediatamente?"</div>
+        <div style="color:var(--smoke); font-size:0.9rem; line-height:1.7;">Sim. Após a confirmação do pagamento, o acesso é liberado na hora.</div>
+      </div>
+
+      <div style="background:rgba(194,91,58,0.07); border:1px solid rgba(194,91,58,0.2); padding:1.8rem 2rem;">
+        <div style="font-weight:600; color:var(--parchment); margin-bottom:0.6rem; font-size:0.95rem;">"Tem garantia?"</div>
+        <div style="color:var(--smoke); font-size:0.9rem; line-height:1.7;">Sim. Você tem <strong style="color:var(--rust);">7 dias para testar sem risco.</strong> Se não fizer sentido pra você, devolvemos 100%.</div>
+      </div>
+
+      <div style="background:var(--ink-soft); border:1px solid rgba(255,255,255,0.06); padding:1.8rem 2rem;">
+        <div style="font-weight:600; color:var(--parchment); margin-bottom:0.6rem; font-size:0.95rem;">"Sou muito desorganizado. Ainda funciona?"</div>
+        <div style="color:var(--smoke); font-size:0.9rem; line-height:1.7;">Justamente para isso. O material te ajuda a construir método e organização — do zero, sem pressão.</div>
+      </div>
+
+    </div>
+
+    <!-- GARANTIA -->
+    <div class="appear" style="margin-top:4rem; text-align:center; padding:3rem; background:rgba(194,91,58,0.06); border:1px solid rgba(194,91,58,0.2); border-radius:2px;">
+      <div style="font-size:2.5rem; margin-bottom:1rem;">🛡️</div>
+      <div class="mono" style="color:var(--rust); margin-bottom:0.8rem;">Sem risco para você</div>
+      <h3 style="font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:700; color:var(--parchment); margin-bottom:1rem;">7 dias de garantia total.</h3>
+      <p style="color:var(--smoke); font-size:0.95rem; line-height:1.7; max-width:420px; margin:0 auto;">
+        Se você não sentir que o material vale o investimento, devolvemos cada centavo. Sem burocracia, sem perguntas.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FECHAMENTO / CTA FINAL ══ -->
+<section style="padding:8rem 4rem; background:var(--ink); border-top:1px solid rgba(194,91,58,0.15); text-align:center; position:relative; overflow:hidden;">
+  <div style="position:absolute; inset:0; background:radial-gradient(ellipse 60% 50% at 50% 100%, rgba(194,91,58,0.12) 0%, transparent 70%); pointer-events:none;"></div>
+  <div class="appear" style="position:relative; z-index:1; max-width:640px; margin:0 auto;">
+    <div class="mono" style="color:var(--rust); margin-bottom:2rem;">Pare de estudar errado</div>
+    <h2 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2.5rem,6vw,5rem); font-weight:700; color:var(--parchment); line-height:1.05; margin-bottom:2rem;">
+      A escolha é <em style="color:var(--amber);">sua.</em>
+    </h2>
+    <p style="color:var(--smoke); font-size:1.1rem; line-height:1.8; margin-bottom:3rem;">
+      Você pode continuar fazendo o que sempre fez — e ter o mesmo resultado.<br>
+      Ou pode mudar o jeito que estuda — e finalmente avançar.
+    </p>
+    <a href="https://pay.hotmart.com/X105392974X" class="cta-main" style="font-size:1rem; padding:1.2rem 4rem; display:inline-block;">
+      Quero estudar certo agora →
+    </a>
+    <div style="display:flex; justify-content:center; gap:2.5rem; flex-wrap:wrap; margin-top:1.8rem;">
+      <div style="display:flex; align-items:center; gap:0.4rem; font-size:0.8rem; color:rgba(247,242,234,0.45);">✓ Acesso imediato</div>
+      <div style="display:flex; align-items:center; gap:0.4rem; font-size:0.8rem; color:rgba(247,242,234,0.45);">✓ 7 dias de garantia</div>
+      <div style="display:flex; align-items:center; gap:0.4rem; font-size:0.8rem; color:rgba(247,242,234,0.45);">✓ + 2 bônus incluídos</div>
+    </div>
+  </div>
+</section>
+
+<!-- BONUS PREVIEW MODAL -->
+<div id="bonusModal" style="display:none; position:fixed; inset:0; z-index:300; background:rgba(0,0,0,0.85); backdrop-filter:blur(8px); align-items:center; justify-content:center; padding:1.5rem;">
+  <div id="bonusModalInner" style="background:var(--ink-mid); border:1px solid rgba(194,91,58,0.3); border-radius:4px; max-width:680px; width:100%; max-height:90svh; overflow-y:auto; position:relative;">
+
+    <button onclick="closePreview()" style="position:sticky; top:1rem; left:100%; float:right; margin:1rem 1rem 0 0; background:rgba(255,255,255,0.08); border:none; color:var(--parchment); width:32px; height:32px; border-radius:50%; cursor:pointer; font-size:1rem; z-index:10;">×</button>
+
+    <!-- PREVIEW 1: SISTEMA DE REVISÃO -->
+    <div id="preview1" style="display:none; padding:2.5rem;">
+      <div class="mono" style="color:var(--amber); margin-bottom:0.8rem;">Demonstração · Bônus 01</div>
+      <h3 style="font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:700; color:var(--parchment); margin-bottom:0.5rem;">Sistema Inteligente de Revisão</h3>
+      <p style="color:var(--smoke); font-size:0.9rem; margin-bottom:2rem; line-height:1.6;">Veja como funciona a lógica por trás do sistema. O conteúdo completo está no bônus.</p>
+
+      <!-- MINI CURVA REVISÃO -->
+      <div style="background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.07); border-radius:2px; padding:1.5rem; margin-bottom:1.5rem;">
+        <div style="font-size:0.75rem; color:var(--rust); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1.2rem;">Sem revisão estratégica — o que acontece com o que você estuda:</div>
+        <div style="display:flex; gap:0.6rem; align-items:flex-end; height:100px; margin-bottom:0.8rem;" id="previewBars">
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:0.4rem;">
+            <div style="font-size:0.65rem; color:var(--parchment);">100%</div>
+            <div class="preview-bar" data-h="100" style="width:100%; border-radius:2px 2px 0 0; background:var(--rust); height:0;"></div>
+            <div style="font-size:0.6rem; color:var(--smoke);">Dia 1</div>
+          </div>
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:0.4rem;">
+            <div style="font-size:0.65rem; color:var(--amber);">50%</div>
+            <div class="preview-bar" data-h="50" style="width:100%; border-radius:2px 2px 0 0; background:var(--amber); height:0;"></div>
+            <div style="font-size:0.6rem; color:var(--smoke);">Dia 2</div>
+          </div>
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:0.4rem;">
+            <div style="font-size:0.65rem; color:#C27040;">25%</div>
+            <div class="preview-bar" data-h="25" style="width:100%; border-radius:2px 2px 0 0; background:#C27040; height:0;"></div>
+            <div style="font-size:0.6rem; color:var(--smoke);">Dia 3</div>
+          </div>
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:0.4rem;">
+            <div style="font-size:0.65rem; color:rgba(255,255,255,0.3);">5%</div>
+            <div class="preview-bar" data-h="5" style="width:100%; border-radius:2px 2px 0 0; background:rgba(255,255,255,0.2); height:0;"></div>
+            <div style="font-size:0.6rem; color:var(--smoke);">Dia 7</div>
+          </div>
+        </div>
+        <div style="border-top:1px solid rgba(255,255,255,0.08);"></div>
+      </div>
+
+      <!-- O QUE O SISTEMA FAZ -->
+      <div style="display:flex; flex-direction:column; gap:0.8rem; margin-bottom:1.5rem;">
+        <div style="background:rgba(194,91,58,0.08); border-left:2px solid var(--rust); padding:1rem 1.2rem; border-radius:0 2px 2px 0;">
+          <div style="font-size:0.75rem; color:var(--rust); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.4rem;">O sistema resolve:</div>
+          <div style="font-size:0.88rem; color:var(--parchment); line-height:1.6;">Revisar no <strong>momento exato antes de esquecer</strong> — não no dia seguinte, não na véspera da prova.</div>
+        </div>
+        <div style="background:rgba(194,91,58,0.08); border-left:2px solid var(--rust); padding:1rem 1.2rem; border-radius:0 2px 2px 0;">
+          <div style="font-size:0.75rem; color:var(--rust); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.4rem;">Resultado:</div>
+          <div style="font-size:0.88rem; color:var(--parchment); line-height:1.6;">Retenção <strong>5–10× maior</strong> comparada ao estudo sem sistema de revisão.</div>
+        </div>
+      </div>
+
+      <!-- BLURRED CONTENT -->
+      <div style="position:relative; background:rgba(0,0,0,0.3); border-radius:2px; padding:1.2rem; overflow:hidden;">
+        <div style="filter:blur(5px); user-select:none; pointer-events:none; font-size:0.85rem; color:rgba(247,242,234,0.5); line-height:1.6;">
+          O calendário completo de revisão espaçada com os intervalos exatos para cada tipo de conteúdo. O sistema de marcação de status (novo, revisando, dominado). Como integrar a revisão na sua rotina sem precisar de mais tempo de estudo.
+        </div>
+        <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(13,10,7,0.55); backdrop-filter:blur(2px);">
+          <div style="text-align:center;">
+            <div style="font-size:1.4rem; margin-bottom:0.4rem;">🔒</div>
+            <div style="font-size:0.72rem; font-weight:700; color:var(--rust); letter-spacing:0.12em; text-transform:uppercase;">Conteúdo completo no bônus</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:2rem; text-align:center;">
+        <a href="https://pay.hotmart.com/X105392974X" class="cta-main">Quero o e-book + bônus →</a>
+      </div>
+    </div>
+
+    <!-- PREVIEW 2: CHECKLIST -->
+    <div id="preview2" style="display:none; padding:2.5rem;">
+      <div class="mono" style="color:var(--amber); margin-bottom:0.8rem;">Demonstração · Bônus 02</div>
+      <h3 style="font-family:'Cormorant Garamond',serif; font-size:2rem; font-weight:700; color:var(--parchment); margin-bottom:0.5rem;">Protocolo RIZE de Estudo Correto</h3>
+      <p style="color:var(--smoke); font-size:0.9rem; margin-bottom:2rem; line-height:1.6;">Experimente a checklist interativa abaixo — uma amostra real do bônus. Marque os hábitos que você praticou hoje.</p>
+
+      <!-- MINI INTERACTIVE CHECKLIST -->
+      <div style="font-size:0.72rem; font-weight:700; color:var(--rust); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:1rem;">📅 Checklist do dia — versão demonstração</div>
+      <div id="demoChecklist" style="display:flex; flex-direction:column; gap:0.5rem; margin-bottom:1.5rem;"></div>
+
+      <!-- SCORE -->
+      <div id="demoScore" style="background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.07); border-radius:2px; padding:1.2rem; text-align:center; transition:all 0.4s;">
+        <div style="font-size:0.72rem; color:var(--smoke); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.3rem;">Sua pontuação hoje</div>
+        <div id="scoreNum" style="font-family:'Cormorant Garamond',serif; font-size:3rem; font-weight:700; color:var(--parchment); line-height:1;">0/5</div>
+        <div id="scoreLabel" style="font-size:0.8rem; color:var(--smoke); margin-top:0.3rem;">Marque os hábitos acima</div>
+      </div>
+
+      <!-- BLURRED CONTENT -->
+      <div style="position:relative; background:rgba(0,0,0,0.3); border-radius:2px; padding:1.2rem; overflow:hidden; margin-top:1.2rem;">
+        <div style="filter:blur(5px); user-select:none; pointer-events:none; font-size:0.85rem; color:rgba(247,242,234,0.5); line-height:1.6;">
+          Checklist semanal completa com 10 hábitos de revisão e análise. Checklist mensal com 10 decisões estratégicas de alto impacto. Sistema de pontuação RIZE com faixas de desempenho e diagnóstico de onde você está errando.
+        </div>
+        <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(13,10,7,0.55); backdrop-filter:blur(2px);">
+          <div style="text-align:center;">
+            <div style="font-size:1.4rem; margin-bottom:0.4rem;">🔒</div>
+            <div style="font-size:0.72rem; font-weight:700; color:var(--rust); letter-spacing:0.12em; text-transform:uppercase;">Versão completa no bônus</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:2rem; text-align:center;">
+        <a href="https://pay.hotmart.com/X105392974X" class="cta-main">Quero o e-book + bônus →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-brand">Prof. Boechat · Método RIZE</div>
+  <div class="footer-copy">© 2025 · Todos os direitos reservados</div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast" style="display:none; position:fixed; bottom:2rem; right:2rem; z-index:500; background:var(--rust); color:white; padding:1rem 1.8rem; border-radius:2px; font-size:0.9rem; font-weight:500; box-shadow:0 8px 32px rgba(0,0,0,0.4); transition:all 0.4s;"></div>
+
+<script>
+/* ── CHAPTER TOGGLE ── */
+function toggleChapter(el) {
+  const teaser = el.nextElementSibling;
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.chapter-item.open').forEach(item => {
+    item.classList.remove('open');
+    item.nextElementSibling.classList.remove('visible');
+  });
+  if (!isOpen) {
+    el.classList.add('open');
+    teaser.classList.add('visible');
+    setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+  }
+}
+
+/* ── SCROLL REVEAL ── */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.appear').forEach(el => io.observe(el));
+
+/* ── CURVE BARS ANIMATE ── */
+const curveObs = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) {
+    const heights = [180, 90, 45, 9];
+    heights.forEach((h, i) => {
+      setTimeout(() => {
+        document.getElementById('b' + i).style.height = h + 'px';
+        document.getElementById('b' + i).style.transition = 'height 1s cubic-bezier(0.4,0,0.2,1)';
+      }, i * 150);
+    });
+    curveObs.unobserve(entries[0].target);
+  }
+}, { threshold: 0.4 });
+
+curveObs.observe(document.getElementById('curveChart'));
+
+/* ── BONUS MODAL ── */
+const demoItems = [
+  'Estudei com um objetivo claro antes de começar',
+  'Estudei sem distrações (celular longe ou controlado)',
+  'Busquei entender antes de memorizar',
+  'Resolvi questões do conteúdo estudado',
+  'Revisei algo que estudei anteriormente'
+];
+
+const scoreLabels = {
+  0: { text: 'Nenhum hábito marcado', color: '#888' },
+  1: { text: 'Início. Há muito a melhorar.', color: '#C27040' },
+  2: { text: 'Abaixo do ideal. Fique atento.', color: '#C27040' },
+  3: { text: 'Razoável — ajuste ainda necessário', color: '#D4924A' },
+  4: { text: 'Bom desempenho! Quase lá.', color: '#D4924A' },
+  5: { text: '✓ Excelente! Você está no caminho certo.', color: '#2ECC71' }
+};
+
+function buildChecklist() {
+  const container = document.getElementById('demoChecklist');
+  if (!container || container.children.length > 0) return;
+  demoItems.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'demo-check-item';
+    div.innerHTML = `<div class="demo-check-box" id="cb${i}"></div><div class="demo-check-label">${item}</div>`;
+    div.onclick = () => {
+      div.classList.toggle('checked');
+      const box = div.querySelector('.demo-check-box');
+      box.textContent = div.classList.contains('checked') ? '✓' : '';
+      box.style.background = div.classList.contains('checked') ? 'var(--rust)' : '';
+      box.style.borderColor = div.classList.contains('checked') ? 'var(--rust)' : '';
+      updateScore();
+    };
+    container.appendChild(div);
+  });
+}
+
+function updateScore() {
+  const checked = document.querySelectorAll('#demoChecklist .demo-check-item.checked').length;
+  const numEl = document.getElementById('scoreNum');
+  const lblEl = document.getElementById('scoreLabel');
+  const scoreEl = document.getElementById('demoScore');
+  if (!numEl) return;
+  numEl.textContent = checked + '/5';
+  const info = scoreLabels[checked];
+  lblEl.textContent = info.text;
+  lblEl.style.color = info.color;
+  numEl.style.color = info.color;
+  scoreEl.style.borderColor = info.color.replace(')', ',0.3)').replace('rgb', 'rgba').replace('#', '').includes('0.3') ? info.color : info.color;
+}
+
+function openPreview(num) {
+  document.getElementById('bonusModal').style.display = 'flex';
+  document.getElementById('preview1').style.display = 'none';
+  document.getElementById('preview2').style.display = 'none';
+  document.getElementById('preview' + num).style.display = 'block';
+  document.body.style.overflow = 'hidden';
+
+  if (num === 1) {
+    setTimeout(() => {
+      document.querySelectorAll('.preview-bar').forEach(bar => {
+        const h = parseInt(bar.dataset.h);
+        bar.style.height = h + 'px';
+        bar.style.transition = 'height 1s cubic-bezier(0.4,0,0.2,1)';
+      });
+    }, 200);
+  }
+
+  if (num === 2) {
+    buildChecklist();
+    updateScore();
+  }
+}
+
+function closePreview() {
+  document.getElementById('bonusModal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+document.getElementById('bonusModal').addEventListener('click', function(e) {
+  if (e.target === this) closePreview();
+});
+
+/* ── TOAST ── */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block'; t.style.opacity = '1';
+  setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.style.display = 'none', 400); }, 3000);
+}
+
+/* ── HEADER SCROLL ── */
+window.addEventListener('scroll', () => {
+  const hero = document.querySelector('.hero-top');
+  if (window.scrollY > 80) {
+    hero.style.background = 'rgba(13,10,7,0.97)';
+  } else {
+    hero.style.background = 'transparent';
+  }
+});
+</script>
+</body>
+</html>
